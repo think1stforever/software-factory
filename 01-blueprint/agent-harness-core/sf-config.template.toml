@@ -1,0 +1,171 @@
+schema_version = 1
+factory_version = "3.3.0"
+
+[execution]
+agent_plane = "local_only"
+forbid_cloud_coding_agents = true
+remote_pr_plane = "github_actions_and_copilot_poll_only"
+worktree_root = "${WORKTREE_ROOT}"
+default_parallel_streams = 12
+min_high_throughput_streams = 8
+max_streams = 16
+max_parallel_local_verifiers = 2
+
+[framework_routing]
+default_mode = "auto"
+auto_select_order = ["direct_readonly_if_no_edits", "bmad_if_ambiguous_or_arch", "gsd_otherwise"]
+gsd_default_lane = "quick"
+bmad_default_altitude = "fast"
+planning_root = "${HARNESS_HOME}/planning"
+graduation_min_clean_pr_merges = 10
+
+[model_routing]
+forbidden_models = ["github-copilot/gpt-6-luna", "github-copilot/gpt-6-astra", "github-copilot/gpt-6.1-sol", "github-copilot/gpt-5.6-luna", "github-copilot/claude-haiku-5.5"]
+allowed_workers = [
+  { model = "github-copilot/gemini-4-hydrogen", thinking = ["medium", "high", "xhigh"] },
+  { model = "github-copilot/gemini-4-neon", thinking = ["high", "xhigh"] },
+  { model = "github-copilot/gpt-6.2-sol", thinking = ["medium", "high", "xhigh"] },
+  { model = "github-copilot/gpt-6.1-terra", thinking = ["high"] },
+]
+
+[model_routing.tiers]
+crud_fast = { model = "github-copilot/gemini-4-hydrogen", thinking = "medium", alt_model = "github-copilot/gpt-6.1-terra", alt_thinking = "high" }
+complex_code = { model = "github-copilot/gemini-4-neon", thinking = "high", alt_model = "github-copilot/gpt-6.2-sol", alt_thinking = "high" }
+docs_routine = { model = "github-copilot/gemini-4-hydrogen", thinking = "high", alt_model = "github-copilot/gpt-6.1-terra", alt_thinking = "high" }
+docs_architecture = { model = "github-copilot/gemini-4-neon", thinking = "xhigh", alt_model = "github-copilot/gpt-6.2-sol", alt_thinking = "xhigh" }
+scouting_fast = { model = "github-copilot/gemini-4-hydrogen", thinking = "medium", alt_model = "github-copilot/gemini-4-hydrogen", alt_thinking = "high" }
+scouting_deep_cache = { model = "github-copilot/gpt-6.2-sol", thinking = "medium", alt_model = "github-copilot/gpt-6.1-terra", alt_thinking = "high" }
+ui_ux_spec_readonly = { model = "github-copilot/claude-opus-5.5", thinking = "high", alt_model = "github-copilot/claude-opus-5.5", alt_thinking = "xhigh" }
+
+[code_review]
+enabled = true
+require_for_local_non_pr_code = true
+require_for_bmad_stories = true
+require_for_gsd_waves = true
+forbid_self_review = true
+prefer_cross_family_on_pre_merge_pr = true
+max_rework_rounds = 2
+max_local_review_rounds = 2
+default_reviewer_model = "github-copilot/gemini-4-hydrogen"
+default_reviewer_thinking = "high"
+pre_merge_pr_reviewer_model = "github-copilot/gemini-4-neon"
+pre_merge_pr_reviewer_thinking = "xhigh"
+cross_family_pr_reviewer_model = "github-copilot/gpt-6.2-sol"
+cross_family_pr_reviewer_thinking = "xhigh"
+allowed_reviewers = [
+  { model = "github-copilot/gemini-4-hydrogen", thinking = ["high", "xhigh"] },
+  { model = "github-copilot/gemini-4-neon", thinking = ["high", "xhigh"] },
+  { model = "github-copilot/gpt-6.2-sol", thinking = ["high", "xhigh"] },
+]
+
+[code_review.overrides_by_domain]
+sql_and_snowflake = { model = "github-copilot/gemini-4-hydrogen", thinking = "xhigh" }
+security_and_iac = { model = "github-copilot/gemini-4-neon", thinking = "xhigh" }
+ui_and_frontend = { model = "github-copilot/gemini-4-neon", thinking = "high" }
+
+[definition_of_done]
+require_human_or_refined_dod = true
+explicit_lock_immediately = true
+vague_requires_refinement = true
+dod_root = "${HARNESS_HOME}/dod"
+
+[pr_copilot_convergence]
+enabled = true
+mandatory_on_every_push = true
+require_copilot_review_on_head = true
+require_zero_unresolved_threads = true
+inspect_details_blocks = true
+inspect_top_level_comments = true
+resolve_threads_via_graphql = true
+re_request_copilot_after_push = true
+forbid_pausing_mid_loop = true
+
+[effort_budget]
+enabled = true
+t0_max_files = 1
+t0_max_loc = 40
+t0_max_workers = 0
+t0_max_reviewers = 0
+t0_max_total_spawns = 1
+t1_max_files = 3
+t1_max_loc = 150
+t1_max_workers = 1
+t1_max_reviewers = 1
+t1_max_total_spawns = 2
+t2_max_files = 10
+t2_max_loc = 1000
+t2_max_workers = 2
+t2_max_reviewers = 1
+t2_max_total_spawns = 4
+t3_default_workers = 8
+t3_max_reviewers = 1
+forbid_per_sha_reviewer_spawns = true
+require_handle_reuse = true
+
+[resource_governor]
+enabled = true
+auto_cleanup = true
+auto_cleanup_always = true
+green_threshold_pct = 35.0
+yellow_threshold_pct = 20.0
+orange_threshold_pct = 12.0
+red_swap_mib = 2048.0
+green_streams = 12
+yellow_streams = 8
+orange_streams = 4
+red_streams = 2
+max_streams = 16
+max_parallel_local_verifiers = 2
+idle_worker_ttl_minutes = 15.0
+sibling_parent_ttl_minutes = 30.0
+stale_worktree_minutes = 180.0
+
+[architecture_boundaries]
+enabled = true
+enabled_in_waves = true
+forbidden_readonly_imports = []
+rules = []
+
+[doc_sprawl]
+enabled = true
+allowed_markdown_globs = ["README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE.md", "AGENTS.md", "CLAUDE.md", "SKILL.md", "**/SKILL.md", "docs/adr/*.md", "ADR/*.md", "wiki/**/*.md", "references/**/*.md", "prompts/**/*.md"]
+
+[harness_hygiene]
+strict_anti_overfitting = true
+poteto_promotion_order = ["api_or_type_refactor", "deterministic_sf_gate", "on_demand_skill_reference", "turn0_memory_last_resort"]
+impossibility_hierarchy = ["1_architecture_codebase_shape", "2_types_or_restrictive_lint", "3_behavioral_test", "4_prose_judgment_last"]
+enforce_and_delete_prose = true
+smell_repeat_threshold = 2
+
+[dune_contracts]
+enabled = true
+include_ui = true
+duplicate_window_lines = 10
+god_file_max_lines = 1200
+allowlist = []
+
+[decision_model]
+enabled = true
+deterministic_first = true
+escalate_on_ambiguous_intent = ${ENABLE_LOCAL_GLIDE}
+escalate_on_grey_model_tier = ${ENABLE_LOCAL_GLIDE}
+allowed_modes = ["ambiguous_intent", "deviation_cluster", "review_comment_triage", "model_tier_routing"]
+default_model = "github-copilot/gemini-4-hydrogen"
+fallback_model = "github-copilot/gpt-6.1-terra"
+local_command = ${LOCAL_DECISION_COMMAND_TOML}
+timeout_seconds = 6.0
+confidence_threshold = 0.75
+max_input_chars = 2048
+max_output_tokens = 160
+
+[decision_model.mode_thresholds]
+ambiguous_intent = 0.85
+deviation_cluster = 0.66
+review_comment_triage = 0.83
+model_tier_routing = 0.85
+
+[software_factory]
+home = "${SF_RUNTIME_HOME}"
+python_bin = "${SF_VENV_PYTHON}"
+machines_dir = "${HARNESS_HOME}/machines"
+templates_dir = "${HARNESS_HOME}/templates"

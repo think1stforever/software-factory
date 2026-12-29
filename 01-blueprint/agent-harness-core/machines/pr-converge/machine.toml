@@ -1,0 +1,167 @@
+format = 1
+name = "pr-converge"
+version = 8
+description = "Worktree-isolated autonomous GitHub PR CI, Copilot convergence, tiered fixer, cross-family read-only pre-merge code review, and merge"
+
+[params]
+repo_dir = { type = "text" }
+repo_slug = { type = "text" }
+pr_number = { type = "text" }
+allow_admin_merge = { type = "text", default = "auto" }
+author_model = { type = "text", default = "" }
+require_ci = { type = "text", default = "true" }
+require_copilot = { type = "text", default = "true" }
+required_checks = { type = "text", default = "" }
+trusted_ci_contexts = { type = "text", default = "" }
+
+[run]
+budget = "240m"
+max_parallel = 2
+max_children = 14
+max_transitions = 80
+failure_policy = "escalate"
+
+[roles]
+fast_fixer = { model = "github-copilot/gemini-4-hydrogen", thinking = "high" }
+fixer = { model = "github-copilot/gemini-4-neon", thinking = "high" }
+final_reviewer = { model = "github-copilot/gemini-4-neon", thinking = "xhigh" }
+cross_family_reviewer = { model = "github-copilot/gpt-6.2-sol", thinking = "xhigh" }
+
+[types.worktree_info]
+worktree_dir = "text"
+state_file = "text"
+artifact_dir = "text"
+head_branch = "text"
+head_sha = "text"
+run_token = "text"
+reviewer_model = "text"
+reviewer_thinking = "text"
+
+[types.poll_res]
+status = "enum(pending, needs_fix, ready_for_gate, ci_blocked, exhausted)"
+state_file = "text"
+worktree_dir = "text"
+head_sha = "text"
+base_sha = "text"
+run_token = "text"
+poll_seq = "int"
+poll_file = "text"
+findings_file = "text"
+summary = "text"
+
+[types.gate_res]
+status = "enum(pass, pass_cross_family, fail, exhausted)"
+diag_file = "text"
+review_bundle_file = "text"
+head_sha = "text"
+base_sha = "text"
+run_token = "text"
+rework_count = "int"
+attempt = "int"
+gate_attempt_id = "text"
+checkpoint_digest = "text"
+summary = "text"
+
+[types.prep_res]
+status = "enum(ready_fast, ready, exhausted)"
+fix_bundle_file = "text"
+lease_id = "text"
+rework_count = "int"
+max_reworks = "int"
+summary = "text"
+
+[types.review_verdict]
+decision = "enum(approve, rework, exhausted)"
+findings_file = "text"
+reviewed_sha = "text"
+base_sha = "text"
+run_token = "text"
+rework_count = "int"
+attempt = "int"
+gate_attempt_id = "text"
+checkpoint_digest = "text"
+reviewer_model = "text"
+reviewer_thinking = "text"
+summary = "text"
+
+[states.setup-worktree]
+entry = true
+kind = "python"
+run = "nodes/pr_ops.py:setup_worktree"
+budget = "3m"
+outputs = { info = "worktree_info" }
+next = "poll-pr"
+
+[states.poll-pr]
+kind = "python"
+run = "nodes/pr_ops.py:poll_pr"
+budget = "90s"
+inputs = { info = "setup-worktree.info", fix_note = "fix-findings.fix_summary?", fast_fix_note = "fix-findings-fast.fix_summary?", prev_poll = "poll-pr.state?" }
+outputs = { state = "poll_res" }
+max_entries = 40
+route = { on = "state.status", pending = "poll-pr", needs_fix = "prepare-fix", ready_for_gate = "static-and-comment-gate", ci_blocked = "cleanup-failed", exhausted = "cleanup-failed" }
+
+[states.static-and-comment-gate]
+kind = "python"
+run = "nodes/pr_ops.py:run_local_gates"
+budget = "5m"
+inputs = { info = "setup-worktree.info", poll = "poll-pr.state" }
+outputs = { result = "gate_res" }
+max_entries = 5
+route = { on = "result.status", pass = "code-review", pass_cross_family = "code-review-cross-family", fail = "prepare-fix", exhausted = "cleanup-failed" }
+
+[states.code-review]
+agent = { role = "final_reviewer", prompt = "prompts/code_review_readonly.md" }
+budget = "10m"
+inputs = { info = "setup-worktree.info", poll = "poll-pr.state", gate = "static-and-comment-gate.result" }
+outputs = { verdict = "review_verdict" }
+max_entries = 5
+route = { on = "verdict.decision", approve = "merge-pr", rework = "prepare-fix", exhausted = "cleanup-failed" }
+
+[states.code-review-cross-family]
+agent = { role = "cross_family_reviewer", prompt = "prompts/code_review_readonly.md" }
+budget = "10m"
+inputs = { info = "setup-worktree.info", poll = "poll-pr.state", gate = "static-and-comment-gate.result" }
+outputs = { verdict = "review_verdict" }
+max_entries = 5
+route = { on = "verdict.decision", approve = "merge-pr", rework = "prepare-fix", exhausted = "cleanup-failed" }
+
+[states.prepare-fix]
+kind = "python"
+run = "nodes/pr_ops.py:prepare_fix"
+budget = "2m"
+inputs = { info = "setup-worktree.info", poll = "poll-pr.state", gate = "static-and-comment-gate.result?", review = "code-review.verdict?", cross_review = "code-review-cross-family.verdict?" }
+outputs = { prep = "prep_res" }
+max_entries = 5
+route = { on = "prep.status", ready_fast = "fix-findings-fast", ready = "fix-findings", exhausted = "cleanup-failed" }
+
+[states.fix-findings-fast]
+agent = { role = "fast_fixer", prompt = "prompts/fix_findings.md" }
+budget = "10m"
+inputs = { info = "setup-worktree.info", poll = "poll-pr.state", prep = "prepare-fix.prep", gate = "static-and-comment-gate.result?", review = "code-review.verdict?", cross_review = "code-review-cross-family.verdict?" }
+outputs = { fix_summary = "text" }
+max_entries = 4
+next = "poll-pr"
+
+[states.fix-findings]
+agent = { role = "fixer", prompt = "prompts/fix_findings.md" }
+budget = "12m"
+inputs = { info = "setup-worktree.info", poll = "poll-pr.state", prep = "prepare-fix.prep", gate = "static-and-comment-gate.result?", review = "code-review.verdict?", cross_review = "code-review-cross-family.verdict?" }
+outputs = { fix_summary = "text" }
+max_entries = 4
+next = "poll-pr"
+
+[states.merge-pr]
+kind = "python"
+run = "nodes/pr_ops.py:merge_and_cleanup"
+budget = "3m"
+inputs = { info = "setup-worktree.info", poll = "poll-pr.state", gate = "static-and-comment-gate.result", verdict = "code-review.verdict?", cross_verdict = "code-review-cross-family.verdict?" }
+outputs = { merge_summary = "text" }
+
+[states.cleanup-failed]
+kind = "python"
+run = "nodes/pr_ops.py:cleanup_on_failure"
+budget = "2m"
+failure_policy = "fail_fast"
+inputs = { info = "setup-worktree.info", poll = "poll-pr.state", gate = "static-and-comment-gate.result?", review = "code-review.verdict?", cross_review = "code-review-cross-family.verdict?", prep = "prepare-fix.prep?" }
+outputs = { report = "text" }

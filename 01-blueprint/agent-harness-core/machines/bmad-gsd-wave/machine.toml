@@ -1,0 +1,155 @@
+format = 1
+name = "bmad-gsd-wave"
+version = 5
+description = "Execute a locked BMAD story or GSD phase wave through tiered implementation, deterministic sf-gates, and exact compiled independent read-only code review with bounded rework"
+
+[params]
+repo_dir = { type = "text" }
+plan_dir = { type = "text", default = "" }
+task_brief = { type = "text" }
+user_prompt_verbatim = { type = "text", default = "" }
+definition_of_done = { type = "text", default = "" }
+domain = { type = "text", default = "default" }
+base_ref = { type = "text", default = "HEAD" }
+tier = { type = "text", default = "auto" }
+
+[run]
+budget = "45m"
+max_parallel = 2
+max_children = 16
+max_transitions = 35
+failure_policy = "escalate"
+
+[roles]
+fast_executor = { model = "github-copilot/gemini-4-hydrogen", thinking = "medium" }
+executor = { model = "github-copilot/gemini-4-neon", thinking = "high" }
+reviewer = { model = "github-copilot/gemini-4-hydrogen", thinking = "high" }
+sql_reviewer = { model = "github-copilot/gemini-4-hydrogen", thinking = "xhigh" }
+strict_reviewer = { model = "github-copilot/gemini-4-neon", thinking = "xhigh" }
+ui_reviewer = { model = "github-copilot/gemini-4-neon", thinking = "high" }
+
+[types.wave_plan]
+wave_id = "text"
+artifact_dir = "text"
+state_file = "text"
+selected_tier = "enum(fast, complex)"
+executor_model = "text"
+executor_thinking = "text"
+reviewer_model = "text"
+reviewer_thinking = "text"
+compiled_reviewer_model = "text"
+compiled_reviewer_thinking = "text"
+pinned_base_sha = "text"
+feature_map_path = "text"
+rework_round = "int"
+max_reworks = "int"
+user_prompt_verbatim = "text"
+specialist_lenses = "text"
+pr_copilot_convergence = "text"
+worker_prompt_context = "text"
+reviewer_prompt_context = "text"
+
+[types.gate_res]
+status = "enum(pass, pass_sql, pass_strict, pass_ui, fail, exhausted)"
+diag_file = "text"
+review_bundle_file = "text"
+wave_id = "text"
+attempt_count = "int"
+head_ref = "text"
+gate_attempt_id = "text"
+checkpoint_digest = "text"
+rework_round = "int"
+max_reworks = "int"
+summary = "text"
+
+[types.review_verdict]
+decision = "enum(approve, rework, exhausted)"
+findings_file = "text"
+wave_id = "text"
+attempt_count = "int"
+reviewed_target = "text"
+gate_attempt_id = "text"
+checkpoint_digest = "text"
+reviewer_model = "text"
+reviewer_thinking = "text"
+summary = "text"
+
+[states.init-wave]
+entry = true
+kind = "python"
+run = "nodes/wave_ops.py:init_wave"
+budget = "2m"
+outputs = { ctx = "wave_plan" }
+route = { on = "ctx.selected_tier", fast = "implement-wave-fast", complex = "implement-wave" }
+
+[states.implement-wave-fast]
+agent = { role = "fast_executor", prompt = "prompts/implement_wave.md" }
+budget = "15m"
+inputs = { ctx = "init-wave.ctx", gate = "deterministic-gates.result?", review = "independent-code-review.verdict?", sql_review = "independent-code-review-sql.verdict?", strict_review = "independent-code-review-strict.verdict?", ui_review = "independent-code-review-ui.verdict?" }
+outputs = { impl_summary = "text" }
+max_entries = 2
+next = "deterministic-gates"
+
+[states.implement-wave]
+agent = { role = "executor", prompt = "prompts/implement_wave.md" }
+budget = "20m"
+inputs = { ctx = "init-wave.ctx", gate = "deterministic-gates.result?", review = "independent-code-review.verdict?", sql_review = "independent-code-review-sql.verdict?", strict_review = "independent-code-review-strict.verdict?", ui_review = "independent-code-review-ui.verdict?" }
+outputs = { impl_summary = "text" }
+max_entries = 4
+next = "deterministic-gates"
+
+[states.deterministic-gates]
+kind = "python"
+run = "nodes/wave_ops.py:run_deterministic_gates"
+budget = "5m"
+inputs = { ctx = "init-wave.ctx", impl_summary = "implement-wave.impl_summary?", fast_summary = "implement-wave-fast.impl_summary?" }
+outputs = { result = "gate_res" }
+max_entries = 5
+route = { on = "result.status", pass = "independent-code-review", pass_sql = "independent-code-review-sql", pass_strict = "independent-code-review-strict", pass_ui = "independent-code-review-ui", fail = "implement-wave", exhausted = "fail-wave" }
+
+[states.independent-code-review]
+agent = { role = "reviewer", prompt = "prompts/independent_code_review.md" }
+budget = "15m"
+inputs = { ctx = "init-wave.ctx", gate = "deterministic-gates.result" }
+outputs = { verdict = "review_verdict" }
+max_entries = 5
+route = { on = "verdict.decision", approve = "finalize-wave", rework = "implement-wave", exhausted = "fail-wave" }
+
+[states.independent-code-review-sql]
+agent = { role = "sql_reviewer", prompt = "prompts/independent_code_review.md" }
+budget = "15m"
+inputs = { ctx = "init-wave.ctx", gate = "deterministic-gates.result" }
+outputs = { verdict = "review_verdict" }
+max_entries = 5
+route = { on = "verdict.decision", approve = "finalize-wave", rework = "implement-wave", exhausted = "fail-wave" }
+
+[states.independent-code-review-strict]
+agent = { role = "strict_reviewer", prompt = "prompts/independent_code_review.md" }
+budget = "15m"
+inputs = { ctx = "init-wave.ctx", gate = "deterministic-gates.result" }
+outputs = { verdict = "review_verdict" }
+max_entries = 5
+route = { on = "verdict.decision", approve = "finalize-wave", rework = "implement-wave", exhausted = "fail-wave" }
+
+[states.independent-code-review-ui]
+agent = { role = "ui_reviewer", prompt = "prompts/independent_code_review.md" }
+budget = "15m"
+inputs = { ctx = "init-wave.ctx", gate = "deterministic-gates.result" }
+outputs = { verdict = "review_verdict" }
+max_entries = 5
+route = { on = "verdict.decision", approve = "finalize-wave", rework = "implement-wave", exhausted = "fail-wave" }
+
+[states.finalize-wave]
+kind = "python"
+run = "nodes/wave_ops.py:finalize_wave"
+budget = "2m"
+inputs = { ctx = "init-wave.ctx", gate = "deterministic-gates.result", verdict = "independent-code-review.verdict?", sql_verdict = "independent-code-review-sql.verdict?", strict_verdict = "independent-code-review-strict.verdict?", ui_verdict = "independent-code-review-ui.verdict?" }
+outputs = { report = "text" }
+
+[states.fail-wave]
+kind = "python"
+run = "nodes/wave_ops.py:fail_wave"
+budget = "1m"
+failure_policy = "fail_fast"
+inputs = { ctx = "init-wave.ctx", gate = "deterministic-gates.result?", verdict = "independent-code-review.verdict?", sql_verdict = "independent-code-review-sql.verdict?", strict_verdict = "independent-code-review-strict.verdict?", ui_verdict = "independent-code-review-ui.verdict?" }
+outputs = { report = "text" }

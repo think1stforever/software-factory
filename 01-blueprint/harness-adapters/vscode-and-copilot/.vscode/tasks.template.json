@@ -1,0 +1,135 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "sf-gates: rlm-exec status",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "rlm-exec",
+        "--session-id",
+        "default"
+      ]
+    },
+    {
+      "label": "sf-gates: verify-diff",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "verify-diff"
+      ]
+    },
+    {
+      "label": "sf-gates: dune-check",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "dune-check"
+      ]
+    },
+    {
+      "label": "sf-gates: deviation-audit (2 Questions)",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "deviation-audit"
+      ]
+    },
+    {
+      "label": "sf-gates: decision-triage (intent)",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "decision-triage",
+        "ambiguous_intent",
+        "--prompt",
+        "${input:taskPrompt}"
+      ]
+    },
+    {
+      "label": "sf-gates: decision-triage (model tier)",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "decision-triage",
+        "model_tier_routing",
+        "--prompt",
+        "${input:taskPrompt}"
+      ]
+    },
+    {
+      "label": "sf-gates: gauge-effort",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "gauge-effort",
+        "--prompt",
+        "${input:taskPrompt}"
+      ]
+    },
+    {
+      "label": "sf-gates: worktree-audit",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "worktree-audit"
+      ]
+    },
+    {
+      "label": "sf-gates: needs-you PR sweep",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "needs-you"
+      ]
+    },
+    {
+      "label": "sf-gates: continual-learn sync",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "continual-learn",
+        "sync",
+        "--workspace",
+        "${workspaceFolder}"
+      ]
+    },
+    {
+      "label": "sf-gates: state-laws",
+      "type": "process",
+      "command": "${SF_GATES_PYTHON}",
+      "args": [
+        "-m",
+        "sf_gates.cli",
+        "state-laws"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "taskPrompt",
+      "type": "promptString",
+      "description": "Task description for effort sizing / decision triage"
+    }
+  ]
+}

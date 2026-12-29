@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "task_slug": "<task-slug>",
+  "updated_at": "",
+  "definition_of_done": {
+    "source": "explicit",
+    "status": "locked",
+    "raw_dod": "",
+    "criteria": [],
+    "verification_commands": [],
+    "max_local_review_rounds": 2,
+    "max_rework_rounds": 3
+  },
+  "sf_gates": {
+    "zero_comments": {
+      "status": "not_run",
+      "artifact": ""
+    },
+    "pii_phi": {
+      "status": "not_run",
+      "artifact": ""
+    },
+    "static_suite": {
+      "status": "not_run",
+      "artifact": ""
+    },
+    "sql_contract": {
+      "status": "not_run",
+      "artifact": ""
+    },
+    "opal_contract": {
+      "status": "not_run",
+      "artifact": ""
+    }
+  },
+  "code_review_verdict": {
+    "verdict": "PENDING",
+    "reviewer_model": "",
+    "reviewer_thinking": "",
+    "reviewed_target": "",
+    "gates_verified": [],
+    "findings": []
+  },
+  "pr_converge_run_id": null,
+  "acceptance_evidence": []
+}

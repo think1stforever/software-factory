@@ -1,0 +1,51 @@
+{
+  "env": {
+    "SF_HARNESS_HOME": "${HARNESS_HOME}",
+    "SF_CONFIG_PATH": "${HARNESS_HOME}/sf-config.toml",
+    "SOFTWARE_FACTORY_HOME": "${SF_RUNTIME_HOME}"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${SF_GATES_PYTHON}\" \"${HARNESS_HOME}/hooks/rlm_turn_hook.py\" prompt"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${SF_GATES_PYTHON}\" \"${HARNESS_HOME}/hooks/rlm_turn_hook.py\" shell"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${SF_GATES_PYTHON}\" \"${HARNESS_HOME}/hooks/rlm_turn_hook.py\" post-edit"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${SF_GATES_PYTHON}\" \"${HARNESS_HOME}/hooks/rlm_turn_hook.py\" stop"
+          }
+        ]
+      }
+    ]
+  }
+}

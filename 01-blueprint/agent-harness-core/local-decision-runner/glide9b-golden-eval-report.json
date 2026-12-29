@@ -1,0 +1,771 @@
+{
+  "total_cases": 40,
+  "passed": 40,
+  "failed": 0,
+  "accuracy": 1.0,
+  "total_tokens_used": 0,
+  "p50_ms": 1330.67,
+  "p95_ms": 2188.98,
+  "mean_ms": 1422.27,
+  "calibrated_mode_thresholds": {
+    "ambiguous_intent": 0.85,
+    "deviation_cluster": 0.66,
+    "review_comment_triage": 0.83,
+    "model_tier_routing": 0.85
+  },
+  "per_mode": {
+    "ambiguous_intent": {
+      "total": 10,
+      "passed": 10,
+      "accuracy": 1.0,
+      "p50_ms": 1330.67,
+      "p95_ms": 2142.99,
+      "min_correct_confidence": 0.9238,
+      "max_wrong_confidence": null,
+      "calibrated_threshold": 0.85
+    },
+    "deviation_cluster": {
+      "total": 10,
+      "passed": 10,
+      "accuracy": 1.0,
+      "p50_ms": 1090.35,
+      "p95_ms": 1899.56,
+      "min_correct_confidence": 0.6897,
+      "max_wrong_confidence": null,
+      "calibrated_threshold": 0.66
+    },
+    "review_comment_triage": {
+      "total": 10,
+      "passed": 10,
+      "accuracy": 1.0,
+      "p50_ms": 1720.7,
+      "p95_ms": 2259.06,
+      "min_correct_confidence": 0.8643,
+      "max_wrong_confidence": null,
+      "calibrated_threshold": 0.83
+    },
+    "model_tier_routing": {
+      "total": 10,
+      "passed": 10,
+      "accuracy": 1.0,
+      "p50_ms": 1073.56,
+      "p95_ms": 1555.43,
+      "min_correct_confidence": 0.9021,
+      "max_wrong_confidence": null,
+      "calibrated_threshold": 0.85
+    }
+  },
+  "failures": [],
+  "rows": [
+    {
+      "id": "ai_01",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 906.12,
+      "confidence": 0.9931,
+      "decision": {
+        "choice": "answer_only",
+        "intent_mode": "answer_only",
+        "effort_tier_hint": "T0_INLINE",
+        "should_mutate": false,
+        "confidence": 0.9931,
+        "rationale": "GLiDE-9B classified intent_mode=answer_only (p=0.99, mutate=False)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "ai_02",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1620.38,
+      "confidence": 0.9789,
+      "decision": {
+        "choice": "answer_only",
+        "intent_mode": "answer_only",
+        "effort_tier_hint": "T0_INLINE",
+        "should_mutate": false,
+        "confidence": 0.9789,
+        "rationale": "GLiDE-9B classified intent_mode=answer_only (p=0.98, mutate=False)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "ai_03",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 2142.99,
+      "confidence": 0.9625,
+      "decision": {
+        "choice": "answer_only",
+        "intent_mode": "answer_only",
+        "effort_tier_hint": "T0_INLINE",
+        "should_mutate": false,
+        "confidence": 0.9625,
+        "rationale": "GLiDE-9B classified intent_mode=answer_only (p=0.96, mutate=False)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "ai_04",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1617.07,
+      "confidence": 0.9826,
+      "decision": {
+        "choice": "hotfix_live_and_explain",
+        "intent_mode": "hotfix_live_and_explain",
+        "effort_tier_hint": "T1_SURGICAL",
+        "should_mutate": true,
+        "confidence": 0.9826,
+        "rationale": "GLiDE-9B classified intent_mode=hotfix_live_and_explain (p=0.98, mutate=True)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "ai_05",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1329.68,
+      "confidence": 0.9818,
+      "decision": {
+        "choice": "hotfix_live_and_explain",
+        "intent_mode": "hotfix_live_and_explain",
+        "effort_tier_hint": "T1_SURGICAL",
+        "should_mutate": true,
+        "confidence": 0.9818,
+        "rationale": "GLiDE-9B classified intent_mode=hotfix_live_and_explain (p=0.98, mutate=True)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "ai_06",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1593.81,
+      "confidence": 0.9795,
+      "decision": {
+        "choice": "hotfix_live_and_explain",
+        "intent_mode": "hotfix_live_and_explain",
+        "effort_tier_hint": "T1_SURGICAL",
+        "should_mutate": true,
+        "confidence": 0.9795,
+        "rationale": "GLiDE-9B classified intent_mode=hotfix_live_and_explain (p=0.98, mutate=True)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "ai_07",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1330.67,
+      "confidence": 0.9862,
+      "decision": {
+        "choice": "ship_pr_converge",
+        "intent_mode": "ship_pr_converge",
+        "effort_tier_hint": "T2_SCOPED",
+        "should_mutate": true,
+        "confidence": 0.9862,
+        "rationale": "GLiDE-9B classified intent_mode=ship_pr_converge (p=0.99, mutate=True)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "ai_08",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1330.93,
+      "confidence": 0.979,
+      "decision": {
+        "choice": "ship_pr_converge",
+        "intent_mode": "ship_pr_converge",
+        "effort_tier_hint": "T2_SCOPED",
+        "should_mutate": true,
+        "confidence": 0.979,
+        "rationale": "GLiDE-9B classified intent_mode=ship_pr_converge (p=0.98, mutate=True)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "ai_09",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1313.85,
+      "confidence": 0.9238,
+      "decision": {
+        "choice": "explicit_no_framework",
+        "intent_mode": "explicit_no_framework",
+        "effort_tier_hint": "T0_INLINE",
+        "should_mutate": false,
+        "confidence": 0.9238,
+        "rationale": "GLiDE-9B classified intent_mode=explicit_no_framework (p=0.92, mutate=False)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "ai_10",
+      "mode": "ambiguous_intent",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1304.25,
+      "confidence": 0.9793,
+      "decision": {
+        "choice": "explicit_swarm_audit",
+        "intent_mode": "explicit_swarm_audit",
+        "effort_tier_hint": "T3_WAVE_EPIC",
+        "should_mutate": false,
+        "confidence": 0.9793,
+        "rationale": "GLiDE-9B classified intent_mode=explicit_swarm_audit (p=0.98, mutate=False)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_01",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1068.59,
+      "confidence": 0.9538,
+      "decision": {
+        "choice": "cross_worktree_edit",
+        "is_real_repeat": true,
+        "mistake_class": "cross_worktree_edit",
+        "impossibility_rung": "architecture",
+        "lint_rule_idea": "Add deterministic architecture check flagging cross_worktree_edit",
+        "structural_impossibility_idea": "Constrain architecture boundary so cross_worktree_edit cannot pass",
+        "confidence": 0.9538
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_02",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1090.35,
+      "confidence": 0.9653,
+      "decision": {
+        "choice": "shared_state_concurrent_write",
+        "is_real_repeat": true,
+        "mistake_class": "shared_state_concurrent_write",
+        "impossibility_rung": "architecture",
+        "lint_rule_idea": "Add deterministic architecture check flagging shared_state_concurrent_write",
+        "structural_impossibility_idea": "Constrain architecture boundary so shared_state_concurrent_write cannot pass",
+        "confidence": 0.9653
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_03",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1102.52,
+      "confidence": 0.9489,
+      "decision": {
+        "choice": "inline_noqa_suppression",
+        "is_real_repeat": true,
+        "mistake_class": "inline_noqa_suppression",
+        "impossibility_rung": "types_or_lint",
+        "lint_rule_idea": "Add deterministic types_or_lint check flagging inline_noqa_suppression",
+        "structural_impossibility_idea": "Constrain types_or_lint boundary so inline_noqa_suppression cannot pass",
+        "confidence": 0.9489
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_04",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1409.0,
+      "confidence": 0.951,
+      "decision": {
+        "choice": "code_comments_left_in_diff",
+        "is_real_repeat": true,
+        "mistake_class": "code_comments_left_in_diff",
+        "impossibility_rung": "types_or_lint",
+        "lint_rule_idea": "Add deterministic types_or_lint check flagging code_comments_left_in_diff",
+        "structural_impossibility_idea": "Constrain types_or_lint boundary so code_comments_left_in_diff cannot pass",
+        "confidence": 0.951
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_05",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1081.19,
+      "confidence": 0.9464,
+      "decision": {
+        "choice": "forbidden_import_in_readonly_module",
+        "is_real_repeat": true,
+        "mistake_class": "forbidden_import_in_readonly_module",
+        "impossibility_rung": "types_or_lint",
+        "lint_rule_idea": "Add deterministic types_or_lint check flagging forbidden_import_in_readonly_module",
+        "structural_impossibility_idea": "Constrain types_or_lint boundary so forbidden_import_in_readonly_module cannot pass",
+        "confidence": 0.9464
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_06",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1367.7,
+      "confidence": 0.9405,
+      "decision": {
+        "choice": "opal_join_grain_fanout",
+        "is_real_repeat": true,
+        "mistake_class": "opal_join_grain_fanout",
+        "impossibility_rung": "behavioral_test",
+        "lint_rule_idea": "Add deterministic behavioral_test check flagging opal_join_grain_fanout",
+        "structural_impossibility_idea": "Constrain behavioral_test boundary so opal_join_grain_fanout cannot pass",
+        "confidence": 0.9405
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_07",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1069.92,
+      "confidence": 0.9611,
+      "decision": {
+        "choice": "retry_backoff_race",
+        "is_real_repeat": true,
+        "mistake_class": "retry_backoff_race",
+        "impossibility_rung": "behavioral_test",
+        "lint_rule_idea": "Add deterministic behavioral_test check flagging retry_backoff_race",
+        "structural_impossibility_idea": "Constrain behavioral_test boundary so retry_backoff_race cannot pass",
+        "confidence": 0.9611
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_08",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1095.85,
+      "confidence": 0.8658,
+      "decision": {
+        "choice": "one_off_typo_in_log",
+        "is_real_repeat": false,
+        "mistake_class": "one_off_typo_in_log",
+        "impossibility_rung": "judgment_prose",
+        "lint_rule_idea": "Add deterministic judgment_prose check flagging one_off_typo_in_log",
+        "structural_impossibility_idea": "Constrain judgment_prose boundary so one_off_typo_in_log cannot pass",
+        "confidence": 0.8658
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_09",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1086.27,
+      "confidence": 0.8523,
+      "decision": {
+        "choice": "executive_tone_preference",
+        "is_real_repeat": true,
+        "mistake_class": "executive_tone_preference",
+        "impossibility_rung": "judgment_prose",
+        "lint_rule_idea": "Add deterministic judgment_prose check flagging executive_tone_preference",
+        "structural_impossibility_idea": "Constrain judgment_prose boundary so executive_tone_preference cannot pass",
+        "confidence": 0.8523
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "dc_10",
+      "mode": "deviation_cluster",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1899.56,
+      "confidence": 0.6897,
+      "decision": {
+        "choice": "one_off_schema_column_typo",
+        "is_real_repeat": false,
+        "mistake_class": "one_off_schema_column_typo",
+        "impossibility_rung": "behavioral_test",
+        "lint_rule_idea": "Add deterministic behavioral_test check flagging one_off_schema_column_typo",
+        "structural_impossibility_idea": "Constrain behavioral_test boundary so one_off_schema_column_typo cannot pass",
+        "confidence": 0.6897
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_01",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1257.07,
+      "confidence": 0.9794,
+      "decision": {
+        "choice": "valid_bug",
+        "classification": "valid_bug",
+        "recommended_tier": "complex_code",
+        "promote_to_gate": false,
+        "confidence": 0.9794
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_02",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 2094.01,
+      "confidence": 0.9647,
+      "decision": {
+        "choice": "valid_bug",
+        "classification": "valid_bug",
+        "recommended_tier": "complex_code",
+        "promote_to_gate": false,
+        "confidence": 0.9647
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_03",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 2145.58,
+      "confidence": 0.9583,
+      "decision": {
+        "choice": "valid_bug",
+        "classification": "valid_bug",
+        "recommended_tier": "complex_code",
+        "promote_to_gate": false,
+        "confidence": 0.9583
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_04",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 2188.98,
+      "confidence": 0.8643,
+      "decision": {
+        "choice": "valid_bug",
+        "classification": "valid_bug",
+        "recommended_tier": "crud_fast",
+        "promote_to_gate": false,
+        "confidence": 0.8643
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_05",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 2215.78,
+      "confidence": 0.8933,
+      "decision": {
+        "choice": "valid_bug",
+        "classification": "valid_bug",
+        "recommended_tier": "crud_fast",
+        "promote_to_gate": false,
+        "confidence": 0.8933
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_06",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1670.44,
+      "confidence": 0.9673,
+      "decision": {
+        "choice": "false_positive",
+        "classification": "false_positive",
+        "recommended_tier": "none",
+        "promote_to_gate": false,
+        "confidence": 0.9673
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_07",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1676.58,
+      "confidence": 0.9425,
+      "decision": {
+        "choice": "false_positive",
+        "classification": "false_positive",
+        "recommended_tier": "none",
+        "promote_to_gate": false,
+        "confidence": 0.9425
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_08",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1362.49,
+      "confidence": 0.9898,
+      "decision": {
+        "choice": "nitpick_style",
+        "classification": "nitpick_style",
+        "recommended_tier": "none",
+        "promote_to_gate": false,
+        "confidence": 0.9898
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_09",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 2259.06,
+      "confidence": 0.9584,
+      "decision": {
+        "choice": "needs_structural_lint",
+        "classification": "needs_structural_lint",
+        "recommended_tier": "crud_fast",
+        "promote_to_gate": true,
+        "confidence": 0.9584
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "rc_10",
+      "mode": "review_comment_triage",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1720.7,
+      "confidence": 0.8939,
+      "decision": {
+        "choice": "needs_structural_lint",
+        "classification": "needs_structural_lint",
+        "recommended_tier": "complex_code",
+        "promote_to_gate": true,
+        "confidence": 0.8939
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_01",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1555.43,
+      "confidence": 0.9888,
+      "decision": {
+        "choice": "complex_code",
+        "execution_tier": "complex_code",
+        "thinking_hint": "high",
+        "confidence": 0.9888,
+        "rationale": "GLiDE-9B routed execution_tier=complex_code (p=0.99, thinking=high)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_02",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1116.49,
+      "confidence": 0.9788,
+      "decision": {
+        "choice": "complex_code",
+        "execution_tier": "complex_code",
+        "thinking_hint": "high",
+        "confidence": 0.9788,
+        "rationale": "GLiDE-9B routed execution_tier=complex_code (p=0.98, thinking=high)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_03",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1115.53,
+      "confidence": 0.9833,
+      "decision": {
+        "choice": "complex_code",
+        "execution_tier": "complex_code",
+        "thinking_hint": "high",
+        "confidence": 0.9833,
+        "rationale": "GLiDE-9B routed execution_tier=complex_code (p=0.98, thinking=high)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_04",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1073.56,
+      "confidence": 0.9021,
+      "decision": {
+        "choice": "complex_code",
+        "execution_tier": "complex_code",
+        "thinking_hint": "high",
+        "confidence": 0.9021,
+        "rationale": "GLiDE-9B routed execution_tier=complex_code (p=0.90, thinking=high)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_05",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1069.69,
+      "confidence": 0.9807,
+      "decision": {
+        "choice": "crud_fast",
+        "execution_tier": "crud_fast",
+        "thinking_hint": "medium",
+        "confidence": 0.9807,
+        "rationale": "GLiDE-9B routed execution_tier=crud_fast (p=0.98, thinking=medium)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_06",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1065.85,
+      "confidence": 0.9916,
+      "decision": {
+        "choice": "crud_fast",
+        "execution_tier": "crud_fast",
+        "thinking_hint": "medium",
+        "confidence": 0.9916,
+        "rationale": "GLiDE-9B routed execution_tier=crud_fast (p=0.99, thinking=medium)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_07",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1067.62,
+      "confidence": 0.9899,
+      "decision": {
+        "choice": "crud_fast",
+        "execution_tier": "crud_fast",
+        "thinking_hint": "medium",
+        "confidence": 0.9899,
+        "rationale": "GLiDE-9B routed execution_tier=crud_fast (p=0.99, thinking=medium)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_08",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1107.66,
+      "confidence": 0.9139,
+      "decision": {
+        "choice": "docs_routine",
+        "execution_tier": "docs_routine",
+        "thinking_hint": "high",
+        "confidence": 0.9139,
+        "rationale": "GLiDE-9B routed execution_tier=docs_routine (p=0.91, thinking=high)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_09",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1019.98,
+      "confidence": 0.9907,
+      "decision": {
+        "choice": "scouting_deep_cache",
+        "execution_tier": "scouting_deep_cache",
+        "thinking_hint": "high",
+        "confidence": 0.9907,
+        "rationale": "GLiDE-9B routed execution_tier=scouting_deep_cache (p=0.99, thinking=high)."
+      },
+      "mismatches": {}
+    },
+    {
+      "id": "mt_10",
+      "mode": "model_tier_routing",
+      "passed": true,
+      "backend": "local_command_stdio",
+      "tokens_used": 0,
+      "latency_ms": 1347.51,
+      "confidence": 0.9722,
+      "decision": {
+        "choice": "scouting_fast",
+        "execution_tier": "scouting_fast",
+        "thinking_hint": "medium",
+        "confidence": 0.9722,
+        "rationale": "GLiDE-9B routed execution_tier=scouting_fast (p=0.97, thinking=medium)."
+      },
+      "mismatches": {}
+    }
+  ]
+}

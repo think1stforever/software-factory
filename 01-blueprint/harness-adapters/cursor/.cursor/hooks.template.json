@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "\"${SF_GATES_PYTHON}\" \"${HARNESS_HOME}/hooks/rlm_turn_hook.py\" prompt"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "\"${SF_GATES_PYTHON}\" \"${HARNESS_HOME}/hooks/rlm_turn_hook.py\" shell"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "\"${SF_GATES_PYTHON}\" \"${HARNESS_HOME}/hooks/rlm_turn_hook.py\" post-edit"
+      }
+    ],
+    "stop": [
+      {
+        "command": "\"${SF_GATES_PYTHON}\" \"${HARNESS_HOME}/hooks/rlm_turn_hook.py\" stop",
+        "loop_limit": 1
+      }
+    ]
+  }
+}

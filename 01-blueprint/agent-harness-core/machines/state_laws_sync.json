@@ -1,0 +1,12 @@
+{
+  "files": {
+    "bmad-gsd-wave/machine.toml": "ce9b0e0741e7364bba81a271ec5a8aef1a5d81ca9af8b65a6f0c3163cc83c3ad",
+    "bmad-gsd-wave/nodes/wave_ops.py": "cbe10cd48716f8dd2a19357347bc54b50ff52c5c3207fdb4b82c3041c314115f",
+    "pr-converge/machine.toml": "595ce95502d64df884467766bb6cad472dbecd05540c51aa8cf3ac36a4ac9fab",
+    "pr-converge/nodes/pr_ops.py": "ca5238ead554ca9fb8ec1a3dc319d8067993c958b312ba07d7b95c6dc5111c07"
+  },
+  "machines_dir": "${HARNESS_HOME}/machines",
+  "missing_files": [],
+  "schema_version": 1,
+  "sync_commit": null
+}
