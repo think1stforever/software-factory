@@ -22,6 +22,18 @@ def _sf_gates_python_cmd() -> list[str]:
     return [sys.executable, "-m", "sf_gates.cli"]
 
 
+def _headless_hooks_disabled() -> bool:
+    return any(
+        os.environ.get(var, "").strip() == "1"
+        for var in (
+            "SF_DISABLE_HOOKS",
+            "PRIME_RLM_DISABLE_HOOKS",
+            "PRIME_RLM_HEADLESS",
+            "PRIME_RLM_IN_REFINER",
+        )
+    )
+
+
 def _read_stdin_json() -> dict:
     try:
         raw = sys.stdin.read().strip()
@@ -38,6 +50,7 @@ def main() -> int:
         event = sys.argv[1] if len(sys.argv) > 1 else "prompt"
         payload = _read_stdin_json()
         base_cmd = _sf_gates_python_cmd()
+        headless_disabled = _headless_hooks_disabled()
 
         if event == "prompt":
             prompt_txt = str(payload.get("prompt") or payload.get("user_message") or "")
@@ -51,6 +64,8 @@ def main() -> int:
                         }
                     )
                 )
+                return 0
+            if headless_disabled:
                 return 0
             if prompt_txt:
                 proc = subprocess.run(
@@ -86,6 +101,9 @@ def main() -> int:
                         }
                     )
                 )
+            return 0
+
+        if headless_disabled:
             return 0
 
         if event == "post-edit":

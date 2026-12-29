@@ -81,3 +81,14 @@ sf-gates continual-learn record --title "Cross-session SQL grain policy" --conte
 sf-gates continual-learn sync --workspace .
 sf-gates continual-learn search --query "Snowflake"
 ```
+
+---
+
+## 6. Headless Batch & Quota Hygiene Guardrails
+
+Scheduled or unattended CLI batch runners can silently multiply weekly quota burn when interactive lifecycle hooks fire on every non-interactive invocation:
+
+- **Opt headless batch jobs out of interactive hooks:** Set `SF_DISABLE_HOOKS=1` (or `PRIME_RLM_DISABLE_HOOKS=1` / `PRIME_RLM_HEADLESS=1`) in headless CLI runners. `rlm_turn_hook.py` keeps hard security blocks active (secret-paste and destructive-shell guards) while skipping interactive `gauge-effort`, `verify-diff`, and `stop` follow-ups so batch runs do not spawn recursive stop-hook refiners or retry loops.
+- **Pin background refiners & unattended batch jobs to lightweight models:** Never omit `--model` in background stop-hook refiners or scheduled batch scripts; inheriting an interactive frontier default model turns routine no-op checks into significant weekly quota drain.
+- **Compact or retire stale high-context threads before resuming:** Waking multi-day `>=100k`-token coordinator/worker threads after KV-cache TTL expiry triggers 0%-cache-hit cold input bills across every resumed worker. Checkpoint state to disk, archive completed workers, and start fresh or `/compact` before resuming.
+
